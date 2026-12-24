@@ -7,31 +7,31 @@ const GIFT_CONFIG = {
     "Ơ kìa bấm hụt rồi 😜",
     "Đừng dối lòng thế chứ!",
     "Nút này bị đóng băng rồi ❄️",
-    "Thôi bấm nút vàng đi cô nương!",
+    "Thôi bấm nút vàng đi chàng trai!",
     "Chạy nữa là hết Noel bây giờ 👀",
   ],
   scanSteps: [
     { pct: 18, emoji: "🔍", text: "Đang mở hồ sơ của Nhật..." },
     { pct: 46, emoji: "🧋", text: "Đang đo tần suất thèm trà sữa... Vượt ngưỡng!" },
     { pct: 74, emoji: "😤", text: "Đang kiểm tra chỉ số hay dỗi... 88% (nhưng vẫn dễ thương)" },
-    { pct: 95, emoji: "💖", text: "Đang xác nhận độ xinh đẹp... Quá tải hệ thống!" },
+    { pct: 95, emoji: "💖", text: "Đang xác nhận độ đẹp trai... Quá tải hệ thống!" },
     { pct: 100, emoji: "🎅🏻", text: "Hoàn tất! Ông Già Noel đã duyệt hồ sơ!" },
   ],
   reasons: [
-    "Vì trời lạnh mà chỉ cần thấy em cười là tự nhiên ấm ngang (dù hơi tốn tiền trà sữa chút thôi).",
-    "Vì em hay dỗi vô cớ, nhưng dỗi xong lúc làm hòa lại siêu đáng yêu nên không nỡ giận nổi.",
+    "Vì trời lạnh mà chỉ cần thấy chàng trai cười là tự nhiên ấm ngang (dù hơi tốn tiền trà sữa chút thôi).",
+    "Vì hay dỗi vô cớ, nhưng lúc làm hòa lại siêu đáng yêu nên không nỡ giận nổi.",
     "Vì Ông Già Noel bảo: năm nay ai tên là Nhật thì auto được ưu tiên lên đầu danh sách quà.",
-    "Vì nụ cười của em sáng hơn cả dàn đèn trang trí cây thông ngoài phố luôn đấy.",
-    "Vì 364 ngày còn lại đã vất vả rồi, hôm nay nhiệm vụ duy nhất của em là ăn ngon và thật vui.",
+    "Vì nụ cười của chàng trai sáng hơn cả dàn đèn trang trí cây thông ngoài phố luôn đấy.",
+    "Vì 364 ngày còn lại đã vất vả rồi, hôm nay nhiệm vụ duy nhất là ăn ngon và thật vui.",
   ],
   voucher: {
     title: "1 CHẦU ĂN NGON + TRÀ SỮA FULL TOPPING",
     detail: "Kèm 01 phiếu bảo hành: được dỗ miễn phí khi dỗi + 01 cái ôm ấm áp mùa đông!",
   },
   finalLetter:
-    "Giáng Sinh năm nay, chúc cô gái nhỏ luôn rạng rỡ, ngủ thật ngon, ăn thật nhiều món ngon mà chẳng bao giờ lo tăng cân.\n\n" +
-    "Cảm ơn vì đã xuất hiện và làm mùa đông này ấm áp, vui vẻ hơn rất nhiều. Nếu có lúc nào hơi mệt hay muốn dỗi một chút, cứ nhớ là luôn có anh ở đây chiều và nghe em kể chuyện nhé.\n\n" +
-    "Chúc em một mùa Giáng Sinh thật bình yên và ngập tràn tiếng cười! 🎄✨",
+    "Giáng Sinh năm nay, chúc chàng trai luôn rạng rỡ, ngủ thật ngon, ăn thật nhiều món ngon mà chẳng bao giờ lo tăng cân.\n\n" +
+    "Cảm ơn vì đã xuất hiện và làm mùa đông này ấm áp, vui vẻ hơn rất nhiều. Nếu có lúc nào hơi mệt hay áp lực một chút, cứ nhớ là luôn có người ở đây chiều và nghe kể chuyện nhé.\n\n" +
+    "Chúc chàng trai một mùa Giáng Sinh thật bình yên và ngập tràn tiếng cười! 🎄✨",
 };
 
 /* =========================================================
@@ -528,7 +528,7 @@ const holidayAudio = new HolidayAudio();
       yesTeased = true;
       holidayAudio.playSfx("dodge");
       showToast("Ơ bấm nhanh thế, nghĩ kỹ chưa đó? Thử bấm lại xem nào 😜");
-      dodgeCounter.textContent = "Nhấn lại nút vàng thêm 1 lần nữa nếu em chắc chắn nha 😆";
+      dodgeCounter.textContent = "Nhấn lại nút vàng thêm 1 lần nữa nếu chắc chắn nha 😆";
       moveNoRandomly("Trêu tí thôi 😜");
       setTimeout(() => moveNoRandomly("Bấm lại nút vàng đi!"), 200);
       setTimeout(() => moveNoRandomly("Còn lâu mới bắt được 🤪"), 400);
