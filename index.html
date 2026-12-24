@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merry Christmas Nhật 🎄✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="intro-active">
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- STAGE 0: 30s Cinematic Intro Video -->
+    <section class="intro-stage" id="introStage" aria-label="Video mở đầu Giáng Sinh">
+      <div class="intro-topbar">
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>Khởi động không khí Noel...</span>
+        </div>
+        <div class="intro-controls">
+          <span class="intro-timer" id="introTimer">00:45</span>
+        </div>
+      </div>
+
+      <div class="intro-frame" id="introFrame">
+        <video
+          id="introVideo"
+          src="intro.mp4"
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+        ></video>
+        <div class="intro-vignette" aria-hidden="true"></div>
+
+        <button class="unmute-pill" id="startSoundGateBtn" type="button" hidden>
+          🎁 Chạm để mở quà &amp; phát có tiếng 🔊
+        </button>
+
+        <div class="intro-progress-track" aria-hidden="true">
+          <div class="intro-progress-fill" id="introProgressFill"></div>
+        </div>
+      </div>
+
+      <p class="intro-hint">Xem hết 45s lời chúc mở màn để mở khóa quà Noel nha 🎁 (không bỏ qua được đâu 😜)</p>
+    </section>
+
+    <!-- STAGE 5: Grand Ending Video -->
+    <section class="ending-stage" id="endingStage" aria-label="Video kết thúc Giáng Sinh">
+      <div class="intro-topbar">
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>Đoạn kết Giáng Sinh 2026</span>
+        </div>
+        <div class="intro-controls">
+          <span class="intro-timer" id="endingTimer">00:28</span>
+          <button class="sound-btn" id="backToLetterBtn" type="button">
+            ← Về bức thư
+          </button>
+        </div>
+      </div>
+
+      <div class="ending-frame" id="endingFrame">
+        <video
+          id="endingVideo"
+          src="ending.mp4"
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+        ></video>
+        <div class="intro-vignette" aria-hidden="true"></div>
+        <div class="intro-progress-track" aria-hidden="true">
+          <div class="intro-progress-fill" id="endingProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="ending-after" id="endingAfter">
+        <p class="intro-hint" id="endingCaption">Merry Christmas Nhật 🎄✨</p>
+        <div class="ending-actions" id="endingActions" hidden>
+          <button class="btn btn-gold" id="replayEndingBtn" type="button">
+            🎬 Xem lại ending
+          </button>
+          <button class="btn btn-glass" id="endingToLetterBtn" type="button">
+            💌 Quay lại bức thư
+          </button>
+          <button class="btn btn-glass" id="endingRestartBtn" type="button">
+            ↺ Chơi lại từ đầu
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Floating Bar -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>North Pole Express • 25.12</span>
+      </div>
+      <div class="brand-pill" aria-label="Nhạc Giáng Sinh đang phát">
+        <span>🔊</span>
+        <span>Nhạc Noel đang bật</span>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Main App Container -->
+    <main class="app-shell">
+      <!-- STAGE 1: North Pole Security Check (Runaway "No" Button) -->
+      <section class="stage stage--active" id="stage1" aria-labelledby="stage1Title">
+        <div class="glass-card hero-card">
+          <div class="ticket-header">
+            <span class="eyebrow">THƯ MỜI GIÁNG SINH ĐẶC BIỆT</span>
+            <span class="handle-chip" id="handleChip1">Nhật</span>
+          </div>
+
+          <div class="santa-avatar" aria-hidden="true">🎅🏻✨</div>
+
+          <h1 class="display-title" id="stage1Title">
+            Chào cô gái xinh đẹp!
+          </h1>
+
+          <p class="lead-copy">
+            Hệ thống Ông Già Noel vừa phát hiện <strong class="gold-text">Nhật</strong> có một kiện quà bí mật chưa nhận. Trước khi mở khóa, vui lòng xác nhận trung thực câu hỏi bảo mật sau:
+          </p>
+
+          <div class="question-box">
+            <p class="question-text">
+              “Em có công nhận người gửi chiếc web này vừa <strong>đẹp trai</strong> vừa <strong>chiều em</strong> nhất hệ mặt trời không?”
+            </p>
+          </div>
+
+          <div class="button-arena" id="buttonArena">
+            <button class="btn btn-gold" id="btnYes" type="button">
+              Chuẩn 100% luôn 😌
+            </button>
+            <button class="btn btn-crimson" id="btnNo" type="button">
+              Còn lâu nhé 🙄
+            </button>
+          </div>
+
+          <p class="hint-caption" id="dodgeCounter">
+            * Mẹo: Thử bấm nút đỏ xem chuyện gì xảy ra 👀
+          </p>
+        </div>
+      </section>
+
+      <!-- STAGE 2: Santa's Naughty-or-Nice Scanner -->
+      <section class="stage" id="stage2" aria-labelledby="stage2Title">
+        <div class="glass-card scanner-card">
+          <span class="eyebrow">BƯỚC 2 • KIỂM ĐỊNH NHÂN PHẨM</span>
+          <h2 class="display-title" id="stage2Title">Máy Đo Độ Ngoan Noel</h2>
+          <p class="lead-copy">
+            Vì em đã rất trung thực, Ông Già Noel sẽ quét nhanh hồ sơ cả năm qua để xếp hạng phần quà cho <strong class="gold-text">Nhật</strong>.
+          </p>
+
+          <div class="radar-wrap">
+            <svg class="radar-ring" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="radar-track" cx="80" cy="80" r="68" />
+              <circle class="radar-progress" id="radarProgress" cx="80" cy="80" r="68" />
+            </svg>
+            <div class="radar-core" id="radarCore">
+              <span class="radar-emoji" id="radarEmoji">🦌</span>
+              <span class="radar-percent" id="radarPercent">0%</span>
+            </div>
+          </div>
+
+          <p class="scan-status" id="scanStatus">
+            Nhấn nút bên dưới để bắt đầu quét dữ liệu...
+          </p>
+
+          <button class="btn btn-gold btn-wide" id="startScanBtn" type="button">
+            Quét nhân phẩm Giáng Sinh ✨
+          </button>
+
+          <!-- Scan Result (Hidden until scan completes) -->
+          <div class="scan-result" id="scanResult" hidden>
+            <div class="verdict-badge">
+              🏅 XẾP HẠNG: NGOAN CÓ ĐIỀU KIỆN (Xinh nên auto tha thứ)
+            </div>
+
+            <div class="stat-list">
+              <div class="stat-item">
+                <div class="stat-row">
+                  <span>Độ đáng yêu</span>
+                  <span>100%</span>
+                </div>
+                <div class="stat-bar"><span style="--w: 100%"></span></div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-row">
+                  <span>Tần suất hay dỗi vô cớ</span>
+                  <span>88%</span>
+                </div>
+                <div class="stat-bar stat-bar--rose"><span style="--w: 88%"></span></div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-row">
+                  <span>Mức độ xứng đáng được chiều</span>
+                  <span>∞%</span>
+                </div>
+                <div class="stat-bar stat-bar--gold"><span style="--w: 100%"></span></div>
+              </div>
+            </div>
+
+            <button class="btn btn-gold btn-wide" id="toVaultBtn" type="button">
+              Mở kho quà Giáng Sinh 🎁
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: Interactive 3-Box Christmas Vault -->
+      <section class="stage" id="stage3" aria-labelledby="stage3Title">
+        <div class="vault-header">
+          <span class="eyebrow">BƯỚC 3 • KHO QUÀ BÍ MẬT</span>
+          <h2 class="display-title" id="stage3Title">Chọn Hộp Quà Của Em</h2>
+          <p class="lead-copy">
+            Mở lần lượt từng hộp để khám phá bất ngờ. Hộp số 3 sẽ mở khóa sau khi em khám phá xong 2 hộp đầu!
+          </p>
+          <div class="progress-pill" id="vaultProgress">Đã mở 0 / 2 hộp mở khóa</div>
+        </div>
+
+        <div class="gift-grid">
+          <!-- Gift Box 1: Reason Slot Machine -->
+          <article class="gift-box-card" id="giftCard1">
+            <div class="gift-ribbon">Hộp #01</div>
+            <div class="gift-icon">🎰</div>
+            <h3>Vì Sao Em Được Tặng Quà?</h3>
+            <p>Quay nhẹ để xem các lý do “chân thực” từ Ông Già Noel.</p>
+            <button class="btn btn-glass open-gift-btn" data-gift="1" type="button">
+              Mở hộp #01
+            </button>
+          </article>
+
+          <!-- Gift Box 2: Interactive Scratch-Off Voucher -->
+          <article class="gift-box-card" id="giftCard2">
+            <div class="gift-ribbon">Hộp #02</div>
+            <div class="gift-icon">🎫</div>
+            <h3>Thẻ Cào Đặc Quyền</h3>
+            <p>Tự tay cào lớp bạc để nhận phần thưởng thật ngoài đời!</p>
+            <button class="btn btn-glass open-gift-btn" data-gift="2" type="button">
+              Mở hộp #02
+            </button>
+          </article>
+
+          <!-- Gift Box 3: Locked Grand Finale -->
+          <article class="gift-box-card gift-box-card--locked" id="giftCard3">
+            <div class="gift-ribbon">Hộp #03 • Đặc biệt</div>
+            <div class="gift-icon" id="gift3Icon">🔒</div>
+            <h3>Bức Thư Đêm Giáng Sinh</h3>
+            <p id="gift3Desc">Hãy mở Hộp #01 và Hộp #02 trước để mở khóa điều bất ngờ cuối cùng!</p>
+            <button class="btn btn-gold open-gift-btn" id="openGift3Btn" data-gift="3" type="button">
+              Chưa mở khóa 🔒
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- STAGE 4: Grand Finale — Glowing Tree & Typewriter Letter -->
+      <section class="stage" id="stage4" aria-labelledby="stage4Title">
+        <div class="finale-layout">
+          <!-- Animated Layered Christmas Tree SVG -->
+          <div class="tree-showcase">
+            <div class="tree-aura" aria-hidden="true"></div>
+            <svg
+              class="christmas-tree"
+              viewBox="0 0 260 320"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Cây thông Giáng Sinh phát sáng"
+            >
+              <defs>
+                <linearGradient id="treeGrad1" x1="130" y1="36" x2="130" y2="255" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2a8a68" />
+                  <stop offset="100%" stop-color="#0f3d2e" />
+                </linearGradient>
+                <linearGradient id="goldStar" x1="130" y1="10" x2="130" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fff4c4" />
+                  <stop offset="100%" stop-color="#e8b856" />
+                </linearGradient>
+              </defs>
+
+              <!-- Shadow -->
+              <ellipse cx="130" cy="296" rx="68" ry="12" fill="rgba(0,0,0,0.45)" />
+              <!-- Trunk -->
+              <rect x="114" y="248" width="32" height="44" rx="6" fill="#5b3722" />
+
+              <!-- Tree Layers -->
+              <path d="M130 112 L42 252 Q130 268 218 252 Z" fill="url(#treeGrad1)" stroke="rgba(232,197,123,0.35)" stroke-width="1.5" />
+              <path d="M130 74 L58 192 Q130 206 202 192 Z" fill="url(#treeGrad1)" stroke="rgba(232,197,123,0.38)" stroke-width="1.5" />
+              <path d="M130 38 L76 132 Q130 144 184 132 Z" fill="url(#treeGrad1)" stroke="rgba(232,197,123,0.45)" stroke-width="1.5" />
+
+              <!-- Garland -->
+              <path d="M88 118 Q130 138 172 118" stroke="#f2cf7e" stroke-width="2.2" stroke-dasharray="4 5" stroke-linecap="round" opacity="0.85" />
+              <path d="M70 176 Q130 202 190 176" stroke="#f2cf7e" stroke-width="2.2" stroke-dasharray="4 5" stroke-linecap="round" opacity="0.85" />
+              <path d="M54 234 Q130 264 206 234" stroke="#f2cf7e" stroke-width="2.2" stroke-dasharray="4 5" stroke-linecap="round" opacity="0.85" />
+
+              <!-- Star on Top -->
+              <path
+                class="tree-star"
+                d="M130 10 L136.5 23 L151 25 L140.5 35 L143 49 L130 42.5 L117 49 L119.5 35 L109 25 L123.5 23 Z"
+                fill="url(#goldStar)"
+              />
+
+              <!-- Twinkling Ornaments -->
+              <circle class="ornament o1" cx="112" cy="105" r="5.5" fill="#ff5c7c" />
+              <circle class="ornament o2" cx="148" cy="116" r="5" fill="#ffd97d" />
+              <circle class="ornament o3" cx="96" cy="162" r="6" fill="#ffd97d" />
+              <circle class="ornament o4" cx="132" cy="154" r="5.5" fill="#ff85a2" />
+              <circle class="ornament o5" cx="164" cy="168" r="6" fill="#7be0ff" />
+              <circle class="ornament o6" cx="82" cy="224" r="6.5" fill="#ff5c7c" />
+              <circle class="ornament o7" cx="122" cy="214" r="6" fill="#fff0b8" />
+              <circle class="ornament o8" cx="158" cy="228" r="6.5" fill="#ff85a2" />
+              <circle class="ornament o9" cx="182" cy="216" r="5" fill="#ffd97d" />
+
+              <!-- Tiny Gift Boxes Under Tree -->
+              <rect x="66" y="270" width="28" height="24" rx="4" fill="#d9485f" />
+              <rect x="78" y="270" width="4" height="24" fill="#f5d282" />
+              <rect x="166" y="274" width="26" height="20" rx="4" fill="#e8b856" />
+              <rect x="177" y="274" width="4" height="20" fill="#d9485f" />
+            </svg>
+          </div>
+
+          <!-- Typewriter Love Letter Card -->
+          <div class="glass-card letter-card">
+            <span class="eyebrow">MERRY CHRISTMAS 2026</span>
+            <h2 class="script-title" id="stage4Title">Gửi Nhật ♥</h2>
+
+            <div class="letter-body" id="letterBody"></div>
+
+            <div class="finale-actions">
+              <button class="btn btn-gold" id="watchEndingBtn" type="button">
+                🎬 Xem đoạn kết (Ending) ✨
+              </button>
+              <button class="btn btn-crimson" id="fireworkBtn" type="button">
+                🎆 Bắn pháo hoa Noel
+              </button>
+              <button class="btn btn-glass" id="extraGiftBtn" type="button">
+                😜 Đòi thêm quà
+              </button>
+              <button class="btn btn-glass" id="replayIntroBtn" type="button">
+                🎞️ Xem lại intro
+              </button>
+              <button class="btn btn-glass" id="restartBtn" type="button">
+                ↺ Chơi lại từ đầu
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Interactive Modal for Box 1, Box 2, and Extra Gift -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="glass-card modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Đóng hộp thoại">
+          ✕
+        </button>
+
+        <!-- Modal View: Gift 1 (Slot Machine) -->
+        <div class="modal-view" id="modalGift1" hidden>
+          <span class="eyebrow">HỘP QUÀ #01 • MÁY QUAY LÝ DO</span>
+          <h3 class="display-title" id="modalTitle">Lý Do Được Nhận Quà</h3>
+
+          <div class="slot-display" id="slotDisplay">
+            <p class="slot-text" id="slotText"></p>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-gold" id="spinReasonBtn" type="button">
+              🎰 Quay lý do khác
+            </button>
+            <button class="btn btn-glass modal-done-btn" type="button">
+              Chốt đơn! Quay về kho quà
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal View: Gift 2 (Scratch Card) -->
+        <div class="modal-view" id="modalGift2" hidden>
+          <span class="eyebrow">HỘP QUÀ #02 • CÀO LÀ TRÚNG</span>
+          <h3 class="display-title">Thẻ Cào Đặc Quyền Noel</h3>
+          <p class="lead-copy" style="margin-bottom: 16px;">
+            Dùng tay hoặc chuột cào lớp phủ bạc bên dưới để nhận phần thưởng thật nhé!
+          </p>
+
+          <div class="scratch-wrapper" id="scratchWrapper">
+            <div class="scratch-secret">
+              <span class="voucher-tag">VOUCHER ĐỘC QUYỀN • NOEL 2026</span>
+              <h4 id="voucherTitle"></h4>
+              <p id="voucherDetail"></p>
+              <span class="voucher-foot">Hạn dùng: Vô thời hạn • Không hoàn trả dưới mọi hình thức ♥</span>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-gold" id="quickScratchBtn" type="button">
+              ✨ Cào nhanh hết lớp bạc
+            </button>
+            <button class="btn btn-glass modal-done-btn" type="button">
+              Lưu voucher &amp; Quay lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal View: Extra Cheeky Gift -->
+        <div class="modal-view" id="modalExtra" hidden>
+          <div class="santa-avatar">🎁😜</div>
+          <h3 class="display-title">Đòi Quà Thành Công!</h3>
+          <p class="lead-copy">
+            Hệ thống đã ghi nhận yêu cầu <strong>đòi thêm quà</strong> của <strong class="gold-text">Nhật</strong>.
+            Phí mở khóa phần quà bổ sung: <strong>01 cái ôm thật chặt</strong> (hoặc 01 cái nắm tay đi dạo Noel) khi gặp mặt nhé! 🥰
+          </p>
+          <div class="modal-actions">
+            <button class="btn btn-gold modal-done-btn" type="button">
+              Đồng ý luôn 🥰
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
